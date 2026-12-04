@@ -233,7 +233,9 @@ button.simon-pad.yan { opacity: 1; transform: scale(1.04); }
 .icerik h1 { font-size: 1.9rem; margin-bottom: 8px; }
 .icerik h2 { font-size: 1.15rem; margin: 28px 0 8px; color: var(--accent); }
 .icerik p, .icerik li { color: #dfe2ff; margin-bottom: 12px; }
-.icerik ul { padding-left: 22px; margin-bottom: 12px; }
+.icerik ul, .icerik ol { padding-left: 22px; margin-bottom: 12px; }
+.icerik h3 { font-size: 1rem; margin: 18px 0 6px; color: var(--text); }
+.icerik strong { color: var(--text); }
 .icerik a { color: var(--accent-2); text-decoration: underline; }
 .icerik .tarih { color: var(--muted); font-size: .9rem; margin-bottom: 20px; }
 .icerik .eposta { font-size: 1.2rem; font-weight: 700; margin: 20px 0; }

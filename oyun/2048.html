@@ -81,7 +81,10 @@
 
   <article class="oyun-bilgi icerik">
     <h2>2048 nedir?</h2>
-    <p>2048, 4×4’lük bir tahtada aynı sayıdaki kutuları birleştirerek 2048’e ulaşmaya çalıştığın bir sayı bulmacasıdır. Her hamlede tüm kutular seçtiğin yöne kayar.</p>
+
+    <p>2048, 4×4’lük bir tahtada aynı sayıdaki kutuları birleştirerek 2048’e ulaşmaya çalıştığın bir sayı bulmacasıdır. Her hamlede tahtadaki bütün kutular seçtiğin yöne birlikte kayar, aynı sayıya sahip iki kutu çarpıştığında tek bir kutuya dönüşür.</p>
+
+    <p>Kuralları bir dakikada öğrenilir ama oyun, her hamlenin birkaç adım sonrasını etkilediği bir planlama oyunudur. Rastgele kaydırarak 256 ya da 512’ye ulaşmak mümkündür; 2048 için ise belli bir düzen kurman gerekir. Bu sayfada önce temel kuralları, ardından düzenli oynamanı sağlayacak stratejileri bulabilirsin.</p>
 
     <h2>Nasıl oynanır?</h2>
     <ol>
@@ -92,7 +95,7 @@
       <li>Tahta dolar ve birleştirebileceğin hamle kalmazsa oyun biter.</li>
     </ol>
 
-    <h2>İpuçları</h2>
+    <h2>Başlangıç için ipuçları</h2>
     <ul>
       <li>En büyük sayıyı bir köşede tut ve o köşeyi hiç bozma.</li>
       <li>Önce iki yönü (ör. sola ve aşağı) kullan, diğer yönü sadece mecbur kalınca tercih et.</li>
@@ -100,8 +103,46 @@
       <li>Tahta dolmadan önce küçük kutuları birleştirmeye öncelik ver.</li>
     </ul>
 
+    <h2>İleri seviye stratejiler</h2>
+
+    <p><strong>Köşe ve sıra düzeni.</strong> İyi oyuncuların neredeyse hepsi aynı temele dayanır: en büyük kutu bir köşede durur, onun bulunduğu satır büyükten küçüğe doğru sıralanır. Örneğin en büyük kutu sol alttaysa alt satır soldan sağa 512, 256, 128, 64 gibi azalarak ilerler. Böylece yeni bir 64 oluştuğunda zincirleme birleşmeler kendiliğinden gelir.</p>
+
+    <p><strong>Dördüncü yönü yasaklamak.</strong> Köşeyi sol altta tutuyorsan yukarı kaydırmak en tehlikeli hamledir, çünkü büyük kutuyu köşeden çıkarabilir. Sola ve aşağıyı serbestçe, sağı dikkatle kullan; yukarıya ancak başka hiçbir hamle kalmadığında başvur.</p>
+
+    <p><strong>Alt satırı dolu tutmak.</strong> Köşenin olduğu satır tamamen doluyken sağa kaydırmak o satırı yerinden oynatmaz. Satırda boşluk varken sağa kaydırırsan büyük kutu köşeden kayabilir. Hamle yapmadan önce “bu satırda boşluk var mı?” diye kontrol etmek pek çok oyunu kurtarır.</p>
+
+    <p><strong>Küçük kutuları uzağa göndermemek.</strong> Tahtanın köşeye uzak tarafında birikmiş 2 ve 4’ler zamanla ulaşılmaz hale gelir. Küçük kutuları büyük kutuların yanına doğru taşımaya çalış; birleşmeleri hep aynı bölgede yapmak düzeni korur.</p>
+
+    <h2>Sık yapılan hatalar</h2>
+    <ul>
+      <li>Her yöne eşit kaydırmak: Düzen kurulmadığı için tahta hızla dolar.</li>
+      <li>En büyük kutuyu ortaya bırakmak: Ortadaki büyük kutu diğer sayıların önünü keser.</li>
+      <li>Hemen birleştirme fırsatına atlamak: Bazen beklemek ve sırayı korumak daha değerlidir.</li>
+      <li>Tahta dolarken panikle hızlanmak: Son hamlelerde yavaşlamak oyunu uzatır.</li>
+    </ul>
+
+    <h2>2048’in kısa tarihçesi</h2>
+
+    <p>2048, İtalyan geliştirici Gabriele Cirulli tarafından 2014 yılında bir hafta sonu projesi olarak yazıldı. Kendisinden önce çıkan Threes! ve 1024 gibi kaydırmalı sayı oyunlarından esinlenmişti. Oyun açık kaynak olarak paylaşıldığı için kısa sürede yüzlerce farklı sürümü ortaya çıktı ve dünyanın en çok oynanan tarayıcı bulmacalarından biri haline geldi.</p>
+
+    <p>Oyunun kalıcı olmasının sebebi basit ama derin olmasıdır: Bir tur birkaç dakika sürer, yine de her tur farklı bir dizilimle başlar ve oyuncuya planlama yapmayı öğretir.</p>
+
+    <h2>Sık sorulan sorular</h2>
+
+    <h3>2048 her zaman kazanılabilir mi?</h3>
+    <p>Hayır. Yeni kutuların nereye geleceği rastgele olduğu için en iyi oyuncular bile zaman zaman kaybeder. Ancak köşe stratejisini düzenli uygulayan biri çoğu turda 2048’e ulaşabilir.</p>
+
+    <h3>2048’den sonra oyun bitiyor mu?</h3>
+    <p>Hayır. 2048 kutusunu oluşturduktan sonra oynamaya devam edebilir, 4096 ve daha büyük kutuları hedefleyebilirsin.</p>
+
+    <h3>Telefonda nasıl oynanır?</h3>
+    <p>Tahtanın üzerinde parmağını yukarı, aşağı, sola ya da sağa kaydırman yeterli. Oyun telefon ve tabletlerde de bilgisayardaki gibi çalışır.</p>
+
+    <h3>Rekorum kaybolur mu?</h3>
+    <p>En yüksek skorun tarayıcının hafızasında saklanır. Tarayıcı verilerini silmediğin sürece aynı cihazda rekorun durur.</p>
+
     <h2>İlgili rehber</h2>
-    <p><a href="/rehber/2048-stratejileri.html">2048 Oyununda Kazanma Stratejileri</a> yazımızı okuyabilirsin.</p>
+    <p>Daha fazlası için <a href="/rehber/2048-stratejileri.html">2048 Oyununda Kazanma Stratejileri</a> ve <a href="/rehber/telefonda-ucretsiz-zeka-oyunlari.html">Telefonda Ücretsiz Zekâ Oyunları</a> yazılarımızı okuyabilirsin.</p>
 
     <h2>Oyun hakkında</h2>
     <p>2048 planlama ve strateji gerektirir. Kuralları dakikalar içinde öğrenilir ama ustalaşmak zaman alır. Rekorların yalnızca kendi cihazında saklanır; hesap açmana gerek yoktur.</p>
@@ -123,6 +164,7 @@
 </footer>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://www.tiklaoyna.com/"}, {"@type": "ListItem", "position": 2, "name": "2048", "item": "https://www.tiklaoyna.com/oyun/2048.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2048 her zaman kazanılabilir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Yeni kutuların nereye geleceği rastgele olduğu için en iyi oyuncular bile zaman zaman kaybeder. Ancak köşe stratejisini düzenli uygulayan biri çoğu turda 2048’e ulaşabilir."}}, {"@type": "Question", "name": "2048’den sonra oyun bitiyor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. 2048 kutusunu oluşturduktan sonra oynamaya devam edebilir, 4096 ve daha büyük kutuları hedefleyebilirsin."}}, {"@type": "Question", "name": "Telefonda nasıl oynanır?", "acceptedAnswer": {"@type": "Answer", "text": "Tahtanın üzerinde parmağını yukarı, aşağı, sola ya da sağa kaydırman yeterli. Oyun telefon ve tabletlerde de bilgisayardaki gibi çalışır."}}, {"@type": "Question", "name": "Rekorum kaybolur mu?", "acceptedAnswer": {"@type": "Answer", "text": "En yüksek skorun tarayıcının hafızasında saklanır. Tarayıcı verilerini silmediğin sürece aynı cihazda rekorun durur."}}]}</script>
 <script src="/games.js"></script>
 <script src="/oyunlar/2048.js"></script>
 <script>oyunSonuIzle("2048");</script>
