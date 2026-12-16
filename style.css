@@ -455,3 +455,32 @@ h2.section::before { background: linear-gradient(var(--pembe), var(--accent)); }
 .rastgele { background: var(--panel-2); color: #fff; border: 0; border-radius: 999px; padding: 12px 24px; font-weight: 800; font-size: 1rem; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.28); }
 .rastgele:hover { background: var(--pembe); }
 @media (prefers-reduced-motion: reduce) { .siradaki.parla { animation: none; } }
+
+/* ---- Günün Bulmacası ---- */
+.bulmaca-kutu { background: var(--panel); border: 2px solid var(--panel-2); border-radius: var(--radius); padding: 22px; margin: 22px 0; }
+.bulmaca-ust { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.bulmaca-tarih { color: var(--muted); font-size: .9rem; }
+.icerik .bulmaca-soru, .bulmaca-soru { font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 16px; }
+.bulmaca-secenekler { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bulmaca-secenek { background: var(--panel-2); color: var(--text); border: 2px solid transparent; border-radius: 12px; padding: 14px 12px; font: inherit; font-weight: 600; cursor: pointer; text-align: center; transition: transform .1s, border-color .15s; }
+.bulmaca-secenek:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+.bulmaca-secenek:disabled { cursor: default; opacity: .75; }
+.bulmaca-secenek.dogru { background: #2dc653; color: #111; opacity: 1; }
+.bulmaca-secenek.yanlis { background: #e0453a; color: #fff; opacity: 1; }
+.bulmaca-sonuc { margin-top: 18px; border-top: 1px solid var(--panel-2); padding-top: 14px; }
+.icerik .bulmaca-durum { font-weight: 700; color: var(--text); }
+.icerik .bulmaca-yarin { color: var(--muted); font-size: .9rem; margin-bottom: 0; }
+.bulmaca-dun { margin: 8px 0 10px; }
+.bulmaca-dun details summary { cursor: pointer; color: var(--accent-2); font-weight: 600; margin-bottom: 8px; }
+.bulmaca-banner { display: flex; align-items: center; gap: 14px; background: linear-gradient(135deg, var(--panel), var(--panel-2)); border: 2px solid var(--accent); border-radius: var(--radius); padding: 16px 18px; margin: 10px 0 26px; color: var(--text); text-decoration: none; transition: transform .12s; }
+.bulmaca-banner:hover { transform: translateY(-2px); }
+.bulmaca-banner-ikon { font-size: 2rem; }
+.bulmaca-banner-metin { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bulmaca-banner-metin b { color: var(--accent); font-size: 1.05rem; }
+.bulmaca-banner-metin span { color: var(--muted); font-size: .92rem; }
+.bulmaca-banner-btn { background: var(--accent); color: #1b1b1b; font-weight: 800; padding: 10px 18px; border-radius: 999px; white-space: nowrap; }
+@media (max-width: 520px) {
+  .bulmaca-secenekler { grid-template-columns: 1fr; }
+  .bulmaca-banner { flex-wrap: wrap; }
+  .bulmaca-banner-btn { width: 100%; text-align: center; }
+}
