@@ -92,6 +92,10 @@
   // Ana sayfadaki küçük kutu için soru metni
   var mini = document.getElementById("bulmaca-mini");
   if (mini) mini.textContent = q[1];
+  var miniSec = document.getElementById("bulmaca-mini-secenekler");
+  if (miniSec) q[2].forEach(function (m) {
+    var s = document.createElement("a"); s.href = "/gunun-bulmacasi"; s.textContent = m; s.tabIndex = -1; miniSec.appendChild(s);
+  });
 
   var kutu = document.getElementById("bulmaca");
   if (!kutu) return;
@@ -116,6 +120,18 @@
     sonuc.innerHTML = '<p class="bulmaca-durum">' + (bildi ? "🎉 Tebrikler, doğru cevap!" : "Bu sefer olmadı. Doğru cevap: <b>" + q[2][q[3]] + "</b>") + "</p>" +
       '<p>' + q[4] + '</p><p class="bulmaca-yarin">Yarın yeni bir bulmaca seni bekliyor.</p>';
     sonuc.hidden = false;
+    geriSayim();
+  }
+
+  function geriSayim() {
+    var el = sonuc.querySelector(".bulmaca-yarin");
+    if (!el) return;
+    function guncelle() {
+      var s = new Date(); var y = new Date(s.getFullYear(), s.getMonth(), s.getDate() + 1);
+      var dk = Math.max(0, Math.ceil((y - s) / 60000));
+      var sa = Math.floor(dk / 60); el.textContent = "Yeni bulmacaya " + (sa > 0 ? sa + " saat " : "") + (dk % 60) + " dakika kaldı.";
+    }
+    guncelle(); setInterval(guncelle, 30000);
   }
 
   q[2].forEach(function (metin, i) {
@@ -135,7 +151,7 @@
   var dun = document.getElementById("dunun-bulmacasi");
   if (dun) {
     var y = S[sira(bugun - 1)];
-    dun.innerHTML = '<h2>Dünün bulmacası</h2><p><b>' + y[1] + '</b></p><details><summary>Cevabı göster</summary><p>Doğru cevap: <b>' + y[2][y[3]] + '</b>. ' + y[4] + '</p></details>';
+    dun.innerHTML = '<span class="bulmaca-dun-baslik">Dünün bulmacası</span><p class="bulmaca-dun-soru">' + y[1] + '</p><details><summary>Cevabı göster</summary><p>Doğru cevap: <b>' + y[2][y[3]] + '</b>. ' + y[4] + '</p></details>';
   }
 
 })();
