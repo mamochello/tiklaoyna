@@ -131,7 +131,7 @@ function oyunSonuIzle(mevcutId) {
     hizliTikla(rast, function () {
       var diger = GAMES.filter(function (g) { return g.id !== mevcutId; });
       var sec = diger[Math.floor(Math.random() * diger.length)];
-      location.href = "/oyun/" + sec.id + ".html";
+      location.href = "/oyun/" + sec.id;
     });
   }
   if (!oyun || !bolum || !window.MutationObserver) return;

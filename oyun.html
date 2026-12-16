@@ -13,7 +13,7 @@
   <meta property="og:site_name" content="Tıklaoyna">
   <meta property="og:title" content="Oyun – Tıklaoyna">
   <meta property="og:description" content="Tıklaoyna oyun sayfası.">
-  <meta property="og:url" content="https://www.tiklaoyna.com/oyun.html">
+  <meta property="og:url" content="https://www.tiklaoyna.com/oyun">
   <meta property="og:image" content="https://www.tiklaoyna.com/og-image.png">
   <meta property="og:locale" content="tr_TR">
   <meta name="twitter:card" content="summary_large_image">
@@ -41,9 +41,9 @@
   <div class="container">
     <div class="footer-links">
       <a href="/rehber/">Rehber</a>
-      <a href="/hakkinda.html">Hakkında</a>
-      <a href="/gizlilik.html">Gizlilik Politikası</a>
-      <a href="/iletisim.html">İletişim</a>
+      <a href="/hakkinda">Hakkında</a>
+      <a href="/gizlilik">Gizlilik Politikası</a>
+      <a href="/iletisim">İletişim</a>
     </div>
     © 2026 Tıklaoyna. Tüm hakları saklıdır.
   </div>
@@ -52,7 +52,7 @@
 <script>
   var id = new URLSearchParams(location.search).get("id");
   var ids = ["tikla-hizi", "hafiza-kartlari", "kelime-bulmaca", "yilan", "2048", "matematik-hizi", "renk-dizisi", "balon-patlat", "reaksiyon-testi", "mayin-tarlasi", "dort-bagla", "xox"];
-  location.replace(ids.indexOf(id) >= 0 ? "/oyun/" + id + ".html" : "/");
+  location.replace(ids.indexOf(id) >= 0 ? "/oyun/" + id : "/");
 </script>
 </body>
 </html>
